@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section style="padding-top: 150px; padding-bottom: 50px; background: #0c0b09; min-height: 100vh;">
+  <div class="container">
+    <div class="section-title text-center text-white mb-5">
+      <h2>Reservation</h2>
+      <p>Book a Table</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <form method="post" style="background: #1a1814; padding: 30px; border-radius: 5px;">
+          {% csrf_token %}
+          
+          <div class="mb-3">
+            <label class="text-white mb-2">Date</label>
+            {{ form.reservation_date }}
+          </div>
+          
+          <div class="mb-3">
+            <label class="text-white mb-2">Time</label>
+            {{ form.reservation_time }}
+          </div>
+          
+          <div class="mb-3">
+            <label class="text-white mb-2">Number of Guests</label>
+            {{ form.guests }}
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="submit" class="btn" style="background: #cda45e; color: #fff; border-radius: 50px; padding: 10px 30px;">Book Now</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

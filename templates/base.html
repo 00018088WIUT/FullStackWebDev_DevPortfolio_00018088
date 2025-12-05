@@ -1,0 +1,107 @@
+{% load static %} <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Marjon Milliy Taomlar</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body>
+
+  <header id="header" class="header d-flex flex-column fixed-top">
+    <div class="topbar d-flex align-items-center">
+      <div class="container d-flex justify-content-center justify-content-md-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-phone d-flex align-items-center"><span>+998 71 297 98 98</span></i>
+          <i class="bi bi-clock d-flex align-items-center ms-4"><span> Mon-Sat: 9AM - 11PM</span></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="branding d-flex align-items-center">
+    <div class="container-fluid container-xl d-flex align-items-center justify-content-lg-between">
+
+      <h1 class="logo me-auto me-lg-0"><a href="{% url 'home' %}">Marjon Milliy Taomlar</a></h1>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a class="nav-link scrollto active" href="{% url 'home' %}">Home</a></li>
+          <li><a class="nav-link scrollto" href="#menu">Menu</a></li>
+          
+          {% if user.is_authenticated %}
+              {% if user.is_staff or user.role == 'staff' or user.role == 'admin' %}
+                 <li><a class="nav-link" href="{% url 'admin_dashboard' %}">Manager Panel</a></li>
+              {% else %}
+                 <li><a class="nav-link" href="{% url 'user_bookings' %}">My Bookings</a></li>
+              {% endif %}
+              <li class="dropdown"><a href="#"><span>{{ user.username }}</span> <i class="bi bi-chevron-down"></i></a>
+                <ul>
+                  <li>
+                      <form action="{% url 'logout' %}" method="post" style="padding: 10px;">
+                          {% csrf_token %}
+                          <button type="submit" style="background:none; border:none; color:black;">Logout</button>
+                      </form>
+                  </li>
+                </ul>
+              </li>
+          {% else %}
+              <li><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+          {% endif %}
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav>
+
+      {% if not user.is_authenticated or user.role == 'customer' %}
+      <a href="{% url 'book_table' %}" class="btn-book-a-table scrollto">Book a table</a>
+      {% endif %}
+
+    </div>
+  </div>
+  </header>
+
+  <main id="main">
+      {% if messages %}
+        <div class="container" style="margin-top: 150px;">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}" role="alert">{{ message }}</div>
+            {% endfor %}
+        </div>
+      {% endif %}
+
+      {% block content %}
+      {% endblock %}
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        &copy; 2025 <strong><span>Marjon Milliy Taomlar</span></strong>. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <div id="preloader"></div>
+  <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/php-email-form/validate.js' %}"></script>
+
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+</html>

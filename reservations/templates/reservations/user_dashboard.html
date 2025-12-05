@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section style="padding-top: 150px; min-height: 80vh; background: #0c0b09;">
+  <div class="container">
+    <div class="section-title text-center text-white mb-5">
+      <h2>My Bookings</h2>
+      <p>Manage your reservations</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-dark table-hover" style="border-radius: 10px; overflow: hidden;">
+        <thead>
+          <tr style="color: #cda45e;">
+            <th>Date</th>
+            <th>Time</th>
+            <th>Guests</th>
+            <th>Table No.</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for booking in bookings %}
+          <tr>
+            <td>{{ booking.reservation_date }}</td>
+            <td>{{ booking.reservation_time }}</td>
+            <td>{{ booking.guests }}</td>
+            <td>{{ booking.table.table_number }}</td>
+            <td>
+              {% if booking.status == 'confirmed' %}
+                <span class="badge bg-success">Confirmed</span>
+              {% elif booking.status == 'cancelled' %}
+                <span class="badge bg-danger">Cancelled</span>
+              {% else %}
+                <span class="badge bg-secondary">{{ booking.status }}</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if booking.status == 'confirmed' %}
+              <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to cancel?');">Cancel</a>
+              {% else %}
+              <span class="text-muted">-</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center py-4">You have no bookings yet. <a href="{% url 'book_table' %}" style="color: #cda45e;">Book one now!</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

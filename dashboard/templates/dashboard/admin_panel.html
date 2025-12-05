@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section style="padding-top: 150px; min-height: 100vh; background: #0c0b09;">
+  <div class="container">
+    <div class="section-title text-center text-white mb-4">
+      <h2>Manager Panel</h2>
+      <p>Restaurant Overview</p>
+    </div>
+
+    <div class="row mb-5 text-center">
+        <div class="col-md-3">
+            <div class="p-4 rounded" style="background: #1a1814; border: 1px solid #cda45e;">
+                <h4 style="color: #cda45e;">All Bookings</h4>
+                <h2 class="text-white">{{ total }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 rounded" style="background: #1a1814; border: 1px solid #28a745;">
+                <h4 class="text-success">Confirmed</h4>
+                <h2 class="text-white">{{ confirmed }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 rounded" style="background: #1a1814; border: 1px solid #ffc107;">
+                <h4 class="text-warning">Pending</h4>
+                <h2 class="text-white">{{ pending }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 rounded" style="background: #1a1814; border: 1px solid #dc3545;">
+                <h4 class="text-danger">Cancelled</h4>
+                <h2 class="text-white">{{ cancelled }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="text-white mb-3">Manage Reservations</h3>
+    <div class="table-responsive">
+      <table class="table table-dark table-hover table-bordered" style="border-color: #444;">
+        <thead>
+          <tr style="color: #cda45e;">
+            <th>Guest Name</th>
+            <th>Date & Time</th>
+            <th>Table</th>
+            <th>Guests</th>
+            <th>Current Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for booking in bookings %}
+          <tr>
+            <td>{{ booking.user.username }}</td>
+            <td>{{ booking.reservation_date }} <br> <small>{{ booking.reservation_time }}</small></td>
+            <td>Table {{ booking.table.table_number }}</td>
+            <td>{{ booking.guests }}</td>
+            <td>
+                {% if booking.status == 'confirmed' %}
+                    <span class="text-success fw-bold">Confirmed</span>
+                {% elif booking.status == 'cancelled' %}
+                    <span class="text-danger fw-bold">Cancelled</span>
+                {% else %}
+                    <span class="text-warning fw-bold">Pending</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if booking.status == 'pending' %}
+                    <a href="{% url 'update_status' booking.id 'confirmed' %}" class="btn btn-sm btn-success">Approve</a>
+                    <a href="{% url 'update_status' booking.id 'cancelled' %}" class="btn btn-sm btn-danger">Reject</a>
+                {% elif booking.status == 'confirmed' %}
+                    <a href="{% url 'update_status' booking.id 'cancelled' %}" class="btn btn-sm btn-outline-danger">Cancel</a>
+                {% else %}
+                    <span class="text-muted">-</span>
+                {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+             <td colspan="6" class="text-center">No bookings found in the database.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
